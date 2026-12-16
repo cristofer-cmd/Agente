@@ -1,0 +1,118 @@
+AGENTE 0.5.0   |   Guía de la versión de prueba   |   Nicaragua
+
+1. Primer inicio
+Descomprime el ZIP completo. Instala Python de python.org si lo necesitas.
+Se recomienda Python 3.12 o 3.13 de 64 bits. En Mac con Apple Silicon
+usa Python universal2 o ARM64. El mínimo del programa es Python 3.9.
+
+Para probar sin tocar las cajas reales, abre Probar_Mac.command o
+Probar_Windows.bat. Verás PRUEBAS. Crea una cuenta nueva y usa datos
+ficticios. La carpeta AgentePruebas está separada de AeroLlamadasDatos.
+La prueba conserva lo que registres entre sesiones. No se puede migrar
+a PostgreSQL desde ese acceso. Detén el servidor de prueba al terminar.
+
+2. Pasar desde Aero Llamadas
+En la computadora principal, crea un respaldo en la versión anterior y
+guárdalo fuera del equipo. Cierra los turnos, desactiva la red y selecciona
+Administración > Red local > Detener servidor. Cerrar el navegador deja
+el servidor funcionando. Conserva el ZIP anterior y el respaldo original.
+Con el mismo usuario del sistema operativo, Agente abre la base existente
+en AeroLlamadasDatos y guarda una copia antes de convertirla. Si esperabas
+ver tus usuarios y te solicita crear el primero, detente y revisa el perfil
+del sistema y la ubicación de los datos. Evita alternar versiones sobre la
+misma base. Para volver a 0.4 usa la copia de 0.4 en un entorno separado.
+
+3. Uso normal y componentes
+Mac: con internet, abre 1_Preparar_Mac.command una vez. Mueve Agente.app
+al escritorio y ábrela con doble clic. Windows: abre Instalar_Windows.bat
+con internet. El instalador prepara Python y crea un acceso en el escritorio.
+Python debe estar instalado previamente. Si falla el acceso, abre
+Abrir_Windows.bat. Para un kit USB genérico en Mac usa Instalar_Mac.command
+y después Abrir_Mac.command en la carpeta del programa.
+Los instaladores descargan componentes de PyPI para PostgreSQL, QR, HTTPS,
+cifrado y verificación. El modo básico con Python y SQLite funciona sin
+descargarlos. Los paquetes carecen de firma comercial de Apple o Microsoft.
+Verifica el origen del ZIP antes de abrirlo. Mantén activas las protecciones
+del sistema. La firma interna de archivos es independiente de la del sistema.
+
+4. Preparación del negocio
+Guarda el código de recuperación del administrador fuera de la computadora.
+En Administración configura Bancos, Personal, Tasas, Apariencia y Preferencias.
+El nombre comercial puede seguir siendo Aero Llamadas. En Personal asigna
+nombre, móvil, rol y alias ServiRED por turno. Conserva el historial archivando
+las cuentas con actividad. Puedes eliminar cuentas sin operaciones. Restablece
+claves con una contraseña temporal. Cada usuario puede definir su PIN.
+En Seguridad configura importes de confirmación o límites. El valor 0 desactiva
+el control. El horario es el de Nicaragua y se muestran dos decimales.
+
+5. Operar y arquear
+Desde Inicio abre una de tres cajas y elige responsable, día, Mañana o Tarde,
+tasa y efectivo inicial C$ y US$. Verifica las cantidades de un relevo antes
+de aceptarlo. Ningún turno devuelve al resumen sin cerrar la caja.
+Las tasas se mantienen desde su fecha hasta el siguiente cambio. El arqueo
+usa el valor guardado al abrir. La venta admite un precio entre la compra
+y la venta vigentes para la fecha del turno. Compra y venta generan un par
+de movimientos. Para corregirlos anula el par y vuelve a registrarlo.
+Registra depósitos, retiros y cheques por moneda. Al enviar dinero se descuenta
+del origen y se acredita al confirmar el receptor. Resuelve los pendientes
+antes del cierre. Importa hasta seis XLSX del formato ServiRED compatible.
+Revisa usuario, fechas, referencias y coincidencias manuales. Las coincidencias
+manuales pueden duplicar importes si también se cargan desde el reporte.
+Al revertir una importación se conserva el registro de auditoría. Los Excel
+originales se incluyen en los respaldos. Las comisiones se omiten.
+Cuenta el efectivo físico sin volver a sumar los cheques registrados.
+Compara el esperado, el total contado y la diferencia antes de cerrar.
+Revisa cierres por caja, responsable y turno en Administración.
+
+6. Otras computadoras
+En el servidor activa Administración > Red local. Usa la dirección HTTPS o
+el QR desde la misma red privada. El servidor debe permanecer encendido y
+sin suspensión. Los cajeros solo necesitan navegador. El administrador entra
+desde la computadora principal. El certificado es local. Comprueba su huella
+SHA-256 con la que figura en el servidor antes de confiar en él. Si el equipo
+no lo reconoce, utiliza el certificado público exportado y la configuración
+de confianza del equipo. Si cambia la IP, vuelve a activar la red y comprueba
+la nueva dirección y certificado. Mantén el acceso limitado a la red privada.
+
+7. Respaldo y recuperación
+La carpeta personal AeroLlamadasDatos contiene Respaldos, la configuración y
+cajas.sqlite3 para SQLite. La USB es una segunda copia. En Preferencias elige
+una carpeta de la unidad y guarda. Conserva el archivo oculto .agente-volumen.
+En Respaldos selecciona 5, 10, 15 o 30 minutos para copias con cambios.
+También hay copias de cierre, diarias y semanales mientras el servidor funciona.
+Si activas el cifrado, conserva la contraseña separada y vuelve a introducirla
+en Respaldos tras cada reinicio. Hasta desbloquear, las nuevas copias quedan
+en pausa. Las anteriores y la exportación SQL conservan su formato original.
+Crea una copia, verifica su contenido y comprueba la última copia externa.
+El kit USB incluye el programa y los datos. Trátalo como información privada.
+Para recuperar en otro equipo, instala el programa y crea un administrador
+provisional. Copia el archivo Agente_*.agente o Agente_*.zip del kit en
+AeroLlamadasDatos/Respaldos. En Respaldos, verifica la copia. Desactiva la red.
+En Mantenimiento restaura la copia local. Se reemplazan todos los datos.
+Ingresa con la cuenta restaurada, genera un código de recuperación nuevo y
+vuelve a configurar la USB y el cifrado. Para compartir el programa sin datos
+usa el ZIP original de instalación. Nunca compartas el kit ni la carpeta de datos.
+
+8. PostgreSQL opcional, en prueba
+Primero verifica SQLite. pgAdmin y Stack Builder son opcionales. Para probar
+la migración utiliza una copia en un perfil separado del sistema operativo,
+con el servidor anterior detenido. Instala los componentes y arranca el servicio
+PostgreSQL 14 o posterior en la misma máquina. Usa Administración > Base de datos
+con la red desactivada, sin turnos abiertos y con una copia verificada aparte.
+Indica puerto (normalmente 5432), clave de postgres, clave de Agente y MIGRAR.
+Se crea una base nueva y su usuario. Se contrastan tablas, saldos y una copia
+portátil antes de activar el cambio. Si falla, puede quedar una base de prueba
+en PostgreSQL. Conserva SQLite y consulta Diagnóstico antes de repetir.
+El usuario postgres no se guarda. Protege motor.json, contiene la contraseña
+de la cuenta de aplicación. Los datos activos pasan al servicio PostgreSQL.
+El SQLite anterior queda congelado. No borres motor.json para cambiar de motor.
+Para regresar a SQLite, restaura una copia actual en un perfil nuevo.
+Comprueba usuarios, saldos, cierres, importaciones y restauración antes de
+usar dinero real. Los instaladores nativos y la migración a PostgreSQL requieren
+validación en el equipo de destino.
+
+9. Mantenimiento
+Diagnóstico exporta información técnica. inicio.log está en la carpeta de
+datos. Para actualizar desde Mantenimiento se requiere un paquete compatible
+firmado con la misma clave interna. La opción de volver al programa anterior
+no revierte los datos. Conserva siempre un respaldo independiente.
