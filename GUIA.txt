@@ -1,0 +1,197 @@
+AGENTE 0.7.0 · INSTALACIÓN COMPLETA
+
+Elige una computadora como servidor. Instala en ella Python 3.9 o posterior y
+PostgreSQL 14 o posterior. Conserva la contraseña del usuario postgres.
+El preparador descarga los componentes de Python por internet. Las demás
+computadoras acceden por navegador al servidor.
+
+1. Descomprime el paquete en una carpeta nueva.
+   Mac · Ejecuta 1_Preparar_Mac.command con Agente 0.7.0.app a su lado.
+   Después puedes mover Agente 0.7.0.app al escritorio y abrirla con doble clic.
+   Windows · Ejecuta Instalar_Windows.bat. Usa el acceso Agente 0.7.
+   Los scripts Probar_Mac.command y Probar_Windows.bat usan AgentePruebas07,
+   un perfil aparte para ensayos.
+
+2. Para comenzar en blanco, deja seleccionada la opción Empezar desde cero.
+   Escribe el puerto de PostgreSQL, normalmente 5432, la contraseña del
+   usuario postgres y la palabra POSTGRESQL. Pulsa Configurar PostgreSQL.
+   Crea un administrador y guarda su código de emergencia en un lugar privado.
+   La aplicación genera una base nueva y un usuario exclusivo. La carpeta
+   AgenteDatos07 del usuario del servidor guarda la configuración, los
+   componentes, los históricos, los certificados y los respaldos.
+
+3. Si decides llevar datos anteriores, crea primero un respaldo, cierra los
+   turnos y detén el servidor anterior. En la primera configuración selecciona
+   Copiar PostgreSQL anterior o Copiar cajas.sqlite3 anterior, según el origen
+   disponible en AeroLlamadasDatos. Indica también el usuario y contraseña
+   del administrador de ese origen. Comprueba después los saldos y usuarios.
+   Cada copia es independiente. El servidor nuevo usa el puerto 8770 si
+   está libre. Las direcciones de las cajas se consultan en Administración
+   > Sistema > Red local. Guarda la nueva dirección en los demás equipos.
+
+ADMINISTRACIÓN
+
+Negocio · Operación, reglas, cajas, tasas, bancos, servicios y resúmenes.
+Usuarios · Personal, perfiles, teléfonos y asignaciones de ServiRED.
+Personalización · Apariencia y preferencias, incluida la ruta USB.
+Seguridad · Sesiones, avisos, seguridad y correo. Para habilitar el correo
+indica la contraseña actual de Agente, servidor SMTP, puerto seguro 465 o
+587, cuenta remitente, clave de aplicación del proveedor y destinatario.
+Verifica el código recibido. La cuenta verificada se usa desde el servidor
+en Recuperar por correo. Cada código dura 10 minutos y admite cinco intentos.
+La configuración y la clave SMTP cifrada son locales. Vuelve a vincularlas
+si cambias de equipo. Conserva también el código de emergencia.
+Sistema · Red, respaldos, almacenamiento, historial y mantenimiento.
+
+VERIFICACIÓN
+
+El administrador entra por el menú lateral. Filtra fechas, banco, responsable,
+caja, estado o tipo. Marca filas individuales o páginas de 50 movimientos.
+Confirma hasta 500 o rechaza con motivo. Se registra la revisión en auditoría.
+El saldo se calcula por los movimientos. Editar devuelve la operación a
+pendiente. Para corregir importes utiliza la edición del movimiento.
+En Externos registra gastos e ingresos con permiso de gastos.
+
+HISTÓRICO
+
+En Sistema > Almacenamiento configura la periodicidad y la compresión ZIP.
+El período automático comienza con el primer día operativo real. El valor
+inicial es de tres meses. Se comprueban los períodos vencidos al iniciar y
+cada cinco minutos. Se requieren cierres aprobados. Para adelantar el corte,
+Archivar hasta ayer incluye los días pendientes anteriores al actual.
+Los documentos son una fotografía del período. Cierra el día operativo
+antes de archivar para evitar aperturas posteriores con fechas pasadas.
+El archivo incluye los Excel, registros, inventario, PDF por titular y resumen.
+En Historial archivado filtra por fechas y usuario. Comprueba los saldos en
+memoria, descarga el paquete o abre un PDF. Los plazos de revisión muestran
+la antigüedad de registros y conservan los originales en PostgreSQL.
+Los históricos ocupan espacio adicional. Conserva la carpeta Historicos
+junto al respaldo si cambias de equipo. Los respaldos completos son los
+que permiten restaurar el negocio.
+Si usas cifrado, guarda la clave de histórico por separado y desbloquea
+Almacenamiento al reiniciar. Puedes activar una segunda copia en la unidad
+USB autorizada. Las copias pendientes se reintentan en el ciclo automático.
+
+TRANSFERENCIAS
+
+• Antes de la recepción, el cajero de origen o el administrador en ese
+  turno puede cancelar. Indica el motivo y confirma la disponibilidad física
+  del efectivo o cheque en el origen. El destino no recibe un abono.
+• El receptor puede rechazar con motivo. Debe devolver físicamente el envío.
+  Queda «Por devolver» sin acreditar a ninguna caja y bloquea ambos cierres.
+  El origen o su administrador confirma la devolución. El estado final es
+  «Rechazada». Se restituye el importe y, si corresponde, el cheque original.
+• La recepción confirmada es definitiva. Para regresar los fondos registra
+  otro envío. Consulta los motivos en el historial de ambas cajas.
+
+ACCESO REMOTO OPCIONAL
+
+Agente no instala una VPN ni contrata servicios. La red local sigue siendo
+independiente. El servidor debe permanecer encendido y sin suspensión.
+Desde la cuenta de administrador en el servidor, abre Administración >
+Red local > Acceso remoto. Elige solo una modalidad.
+
+1. Tailscale instalado y conectado en ambos equipos de la misma red privada.
+   Comprueba las condiciones comerciales del proveedor. El servidor usa
+   tailscale status --json y requiere IPv4 de Tailscale en 100.64.0.0/10.
+   Limita en la VPN las conexiones al servidor a los equipos autorizados
+   y al puerto TCP 18767 de Agente. No habilites Funnel.
+2. VPN del router ya operativa. Requiere enrutamiento sin NAT, una subred
+   privada separada y una IP fija exclusiva por cliente. En el firewall
+   limita TCP 18767 a la VPN. Selecciona la IP LAN privada del servidor.
+   Agente filtra por IP y usuario. Depende del router para autenticar el
+   dispositivo y no puede comprobar por sí solo el túnel ni el firewall.
+   Si desconoces la configuración, deja desactivada esta modalidad.
+
+Elige Autorizar equipo, la cuenta y la IPv4 VPN del cliente. Abre la URL
+HTTPS mostrada en el equipo autorizado. Compara la huella SHA-256 del
+certificado con la del servidor por un medio independiente. No introduzcas
+credenciales si no puedes verificarlo. No publiques puertos en internet,
+ni compartas claves de PostgreSQL. Conserva la base en el servidor local.
+La opción de sesión única sigue vigente. Un nuevo inicio puede cerrar el
+anterior. Para administrar desde dos dispositivos usa cuentas diferentes.
+El acceso remoto permite operar según el rol, revisar cierres y solicitudes,
+consultar reportes y gestionar perfiles no administradores. Los respaldos,
+la recuperación, los permisos VPN y el mantenimiento requieren acceso local.
+Puedes revocar un equipo desde el servidor. Al detener el acceso remoto o
+reiniciar Agente se pierden las autorizaciones. Vuelve a configurarlas.
+No hay sincronización sin conexión. Si se pierde la red, revisa primero el
+historial. Prueba con dos dispositivos y datos ficticios antes del uso real.
+
+
+
+OPERACIÓN
+
+• Desde Administración > Negocio > Operación se eligen las cajas, su color y nombre,
+  fecha operativa, saldos negativos provisionales, conteo y permisos de tema.
+  Si se fija un día, cambia la fecha al empezar la siguiente jornada.
+• Configura Bancos, Tasas, Personal y Servicios. Los importes se presentan
+  con dos decimales. Se usa la última tasa anterior o igual al día elegido.
+  La venta respeta las tasas de compra y venta. Una tasa de arqueo fija
+  valora todo el turno. Las diferencias cambiarias no se suman dos veces.
+  Una composición distinta de monedas puede cuadrar por su valor total.
+  Permitir negativo no garantiza efectivo físico suficiente. No entregues
+  dinero sin comprobarlo. Las comisiones quedan fuera del cálculo.
+• Mi espacio permite elegir colores, tamaños y orden de accesos. Alt + D,
+  R, T, C, I o A abre depósito, retiro, envío, cheque, importación o arqueo.
+  El botón del ojo oculta importes en el panel. Usa Bloquear al ausentarte.
+• El administrador ve Caja general. Suma solo turnos abiertos no marcados
+  como prueba. El dinero en tránsito se muestra aparte y se suma una vez.
+  Las cajas cerradas aparecen en Cierres y en los resúmenes de Administración.
+• En ServiRED LAFISE revisa hasta seis Excel del formato compatible. El
+  administrador puede justificar diferencias de fecha o de usuario. Guarda
+  el original. Selecciona el turno abierto para ver Reemplazar archivo.
+  Compara entradas y salidas, verifica las referencias y confirma. El
+  reemplazo se hace en una transacción. Una coincidencia manual se suma
+  inicialmente. Antes de cerrar, revisa Conciliación y vincula las parejas
+  que sean la misma operación. Al retirar el Excel se recuperan los manuales
+  vinculados. Si reemplazas, revisa de nuevo las coincidencias. Una coincidencia
+  de importe no es prueba. Para mantener dos operaciones distintas déjalas
+  activas. No existe conexión directa con LAFISE.
+• El titular confirma las transferencias. Un cheque representa un valor ya
+  contemplado en el saldo. Cambiado lo convierte en efectivo sin aumentar
+  el esperado. Devuelto o depositado reduce el esperado. Transferido se
+  confirma en destino. Comprueba cada acción antes de confirmar.
+• En Personal puedes bloquear la anulación, permitirla o exigir una solicitud
+  para movimientos individuales. El bloqueo prevalece. Los lotes y pares de
+  divisas requieren intervención administrativa si se exige solicitud.
+• Arqueo admite conteo normal, ciego para cajero o doble. En doble, cuenta
+  primero el titular y luego un supervisor o administrador distinto. Solo
+  se cierra si ambos coinciden. En el conteo físico no repitas los cheques.
+  Las pistas sobre faltantes son aproximaciones, no asientos automáticos.
+• Conciliación permite corregir el físico antes de aprobar y antes de que
+  se produzca un relevo. El rechazo cambia el estado, no reabre el turno.
+  Un cierre aprobado queda bloqueado. En Operación el cierre del día evita
+  nuevas aperturas reales para esa fecha. El historial conserva los cambios.
+• Consulta Reportes o Auditoría como administrador. Consulta antes de exportar.
+  El reporte de movimientos incluye filas anuladas identificadas. Filtra por
+  Activos para sumar. Las descargas son locales. Guarda los reportes en una
+  ubicación privada. Los ajustes de papel térmico dependen de la impresora.
+
+RED Y SEGURIDAD
+
+• Agente prefiere el puerto 8770. Administración > Sistema > Red local muestra la
+  URL HTTPS y el QR. La otra laptop requiere la misma red privada, acceso
+  al servidor y una cuenta distinta del administrador. Verifica la huella
+  SHA-256 en el servidor y en el cliente antes de confiar en su certificado.
+  Si cambia la IP, reactiva la red y compara la huella nueva. No expongas
+  PostgreSQL ni la aplicación a internet. El servidor debe seguir encendido.
+• Ante un corte de red verifica el historial al reconectar. Los borradores
+  de operaciones compatibles pueden recuperarse en la misma pestaña. No
+  procesa pagos ni garantiza registros cuando el servidor está desconectado.
+• Configura una carpeta USB vacía en Preferencias. Se copian respaldos
+  locales compatibles, también pendientes, al dispositivo autorizado.
+  Activa cifrado antes de copiar archivos privados. Tras reiniciar introduce
+  la clave en Respaldos para reanudar copias cifradas. Los archivos viejos
+  no se cifran retroactivamente. Conserva la clave por separado.
+• Crea y verifica la copia. La verificación reconstruye en memoria las
+  tablas y compara contenido y saldos. Prueba además una restauración en
+  una base de ensayo. Para recuperar en otro equipo crea una base nueva,
+  configura un administrador provisional y copia el archivo Agente_*.agente
+  o Agente_*.zip a Respaldos. Verifica y usa Mantenimiento > Restaurar
+  con la red apagada. Esto REEMPLAZA la información completa. Introduce
+  las credenciales restauradas y configura de nuevo recuperación y USB.
+  La exportación SQL es de formato SQLite portátil, no se ejecuta con psql.
+• Comparte solo el ZIP de instalación. El kit USB contiene datos privados.
+  Documentacion/Mapa_PostgreSQL.html funciona sin internet. El SQL adjunto
+  es una referencia. No debes ejecutarlo, el asistente crea las tablas.
